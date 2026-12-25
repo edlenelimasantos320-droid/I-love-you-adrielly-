@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Adrielly De Oliveira Souza</title>
+  <style>
+    :root {
+      --bg: #0b070c;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f7f3f7;
+      --muted: #c9bccb;
+      --accent: #ff5c8a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #281024 0%, var(--bg) 65%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #281024 0%, var(--bg) 70%);
+      z-index: 99;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #overlay h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      margin-bottom: 10px;
+    }
+
+    #overlay p {
+      color: var(--muted);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .btn-open {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255, 92, 138, 0.35);
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 12px;
+      height: 18px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #ff7aa2, #b81d4c);
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #ff9ab8;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 5vw, 2.05rem);
+      margin-bottom: 10px;
+    }
+
+    .message {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .photos img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .counter-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .box span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .song-link {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(255, 92, 138, 0.16);
+      border: 1px solid rgba(255, 92, 138, 0.45);
+      color: #ffd6e2;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <div>
+      <h2>Tenho uma surpresa pra você</h2>
+      <p>Toque para abrir e começar o momento.</p>
+      <button class="btn-open" onclick="abrirSurpresa()">Abrir ❤️</button>
+    </div>
+  </div>
+
+  <div class="petals" id="petals"></div>
+
+  <main class="card">
+    <span class="tag">Nosso cantinho</span>
+    <h1>Para Adrielly De Oliveira Souza</h1>
+    <p class="message">
+      Feliz 2027, Adrielly ❤️ Fiz essa página pra gente ver quantos dias já estamos juntos e lembrar do quanto cada momento importa.
+    </p>
+
+    <div class="photos">
+      <!-- Troque pelos links das fotos de vocês -->
+      <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80" alt="Foto 1" />
+      <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80" alt="Foto 2" />
+    </div>
+
+    <p class="counter-title">Juntos há</p>
+    <div class="counter" aria-live="polite">
+      <div class="box"><strong id="days">0</strong><span>dias</span></div>
+      <div class="box"><strong id="hours">00</strong><span>horas</span></div>
+      <div class="box"><strong id="minutes">00</strong><span>min</span></div>
+      <div class="box"><strong id="seconds">00</strong><span>seg</span></div>
+    </div>
+
+    <!-- Opcional: coloque musica.mp3 na mesma pasta para tocar ao clicar em Abrir -->
+    <audio id="bgMusic" loop preload="none">
+      <source src="musica.mp3" type="audio/mpeg" />
+    </audio>
+
+    <a
+      class="song-link"
+      href="https://www.youtube.com/results?search_query=Rubel+Quando+Bate+Aquela+Saudade"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      🎵 Ouvir "Quando Bate Aquela Saudade"
+    </a>
+
+    <p class="note">Feito com carinho para você.</p>
+  </main>
+
+  <script>
+    // Contagem progressiva (pra frente):
+    // 2026-09-10 = 106 dias atrás de 25/12/2026 (vira 113 em 01/01/2027)
+    // Se quiser 106 cravados em 01/01/2027, mude para 2026-09-17
+    const startDate = new Date("2026-09-10T00:00:00-03:00");
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    function abrirSurpresa() {
+      document.getElementById("overlay").style.display = "none";
+      const music = document.getElementById("bgMusic");
+      if (music) {
+        music.volume = 0.7;
+        music.play().catch(() => {});
+      }
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    const petalsContainer = document.getElementById("petals");
+    for (let i = 0; i < 22; i++) {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "%";
+      petal.style.animationDuration = (6 + Math.random() * 7) + "s";
+      petal.style.animationDelay = (Math.random() * 6) + "s";
+      const size = 8 + Math.random() * 10;
+      petal.style.width = size + "px";
+      petal.style.height = size * 1.4 + "px";
+      petalsContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
