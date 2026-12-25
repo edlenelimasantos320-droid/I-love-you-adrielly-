@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Adrielly De Oliveira Souza</title>
+  <style>
+    :root {
+      --bg1: #160913;
+      --bg2: #2b1024;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f7f3f7;
+      --muted: #d6c5d1;
+      --accent: #ff5c8a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, var(--bg2), var(--bg1) 70%);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 10px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, #ff85a8, #d9386a);
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-40px) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .gate {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 420px;
+      padding: 36px 24px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .gate h1 { font-size: 1.8rem; margin-bottom: 10px; }
+    .gate p { color: var(--muted); margin-bottom: 24px; }
+
+    .btn-open {
+      border: 0;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ff4d7d, #ff7aa2);
+      box-shadow: 0 10px 30px rgba(255, 77, 125, 0.35);
+      cursor: pointer;
+    }
+
+    .card {
+      display: none;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      padding: 28px 22px;
+      border-radius: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      text-align: center;
+    }
+
+    .card.show { display: block; }
+
+    .tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .msg {
+      color: var(--text);
+      font-size: 1.02rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .photos img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .counter-label {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .box {
+      padding: 14px 6px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .num { font-size: 1.45rem; font-weight: 800; }
+    .unit { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    .music {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      background: rgba(255, 92, 138, 0.16);
+      border: 1px solid rgba(255, 92, 138, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .footer { color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals"></div>
+
+  <section class="gate" id="gate">
+    <h1>Tenho uma surpresa pra você</h1>
+    <p>Toque para abrir e começar o momento.</p>
+    <button class="btn-open" id="openBtn">Abrir ❤️</button>
+  </section>
+
+  <main class="card" id="card">
+    <div class="tag">Nosso cantinho</div>
+    <h2>Para Adrielly De Oliveira Souza</h2>
+    <p class="msg">Fiz essa contagem pra dizer o quanto tempo estamos juntos, eu te amo minha menina! 💙</p>
+
+    <div class="photos">
+      <img src="./ IMG_1290_Original.jpeg" alt="Nós dois" />
+      <img src="./ B6F49758-844E-49B8-A3DD-D51869D2B760_Original.jpeg" alt="Nosso momento em caravaggio" />
+    </div>
+
+    <div class="counter-label">Juntos há</div>
+    <div class="grid">
+      <div class="box"><div class="num" id="days">0</div><div class="unit">dias</div></div>
+      <div class="box"><div class="num" id="hours">0</div><div class="unit">horas</div></div>
+      <div class="box"><div class="num" id="mins">0</div><div class="unit">min</div></div>
+      <div class="box"><div class="num" id="secs">0</div><div class="unit">seg</div></div>
+    </div>
+
+    <a class="music" href="https://www.youtube.com/results?search_query=Rubel+Quando+Bate+Aquela+Saudade" target="_blank" rel="noopener">
+      🎵 Ouvir "Quando Bate Aquela Saudade"
+    </a>
+
+    <div class="footer">Feito com carinho para você.</div>
+  </main>
+
+  <script>
+    const petalsEl = document.getElementById("petals");
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "%";
+      p.style.animationDuration = (6 + Math.random() * 6) + "s";
+      p.style.animationDelay = (Math.random() * 5) + "s";
+      petalsEl.appendChild(p);
+    }
+
+    document.getElementById("openBtn").addEventListener("click", () => {
+      document.getElementById("gate").style.display = "none";
+      document.getElementById("card").classList.add("show");
+    });
+
+    const startDate = new Date("2026-09-10T00:00:00-03:00").getTime();
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - startDate);
+      document.getElementById("days").textContent = Math.floor(diff / 86400000);
+      document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById("mins").textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById("secs").textContent = Math.floor((diff % 60000) / 1000);
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
